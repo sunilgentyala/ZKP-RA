@@ -18,7 +18,8 @@ const { ethers } = hre;
 const MODELS = (process.env.MODELS || "qwen2.5:7b,llama3:latest").split(",");
 const TRIALS = Number(process.env.TRIALS || 30);
 const OLLAMA = process.env.OLLAMA_URL || "http://127.0.0.1:11434";
-const OUT = "scripts/benchmark/results/llm_agent_eval.json";
+// Only a full 30-trial run may overwrite the published results; shorter booth runs write under build/.
+const OUT = process.env.OUT || (TRIALS === 30 ? "scripts/benchmark/results/llm_agent_eval.json" : "build/llm_agent_eval_demo.json");
 const WASM = "build/reasoning_anchor_js/reasoning_anchor.wasm";
 const ZKEY = "build/reasoning_anchor_final.zkey";
 const CHUNK = 31;
