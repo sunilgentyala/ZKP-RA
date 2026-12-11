@@ -41,6 +41,7 @@ ZKP-RA/
 ├── scripts/
 │   ├── compile_and_setup.sh        # Circuit compile + dev trusted setup (3 contributions + beacon)
 │   ├── export_vk_solidity.cjs      # snarkjs verification key -> Solidity constants
+│   ├── llm_agent_eval.cjs          # Local LLM (Ollama) chooses the payment; four memory conditions
 │   ├── demo.cjs                    # Five-scenario demo (npx hardhat run scripts/demo.cjs)
 │   └── benchmark/                  # input generator, fixture maker, bench, gas, scaling, tamper tests
 ├── test/
@@ -49,7 +50,7 @@ ZKP-RA/
 └── requirements.txt
 ```
 
-> **Manuscript:** The companion academic paper is under review. Full text will be made available upon publication.
+> **Paper:** "ZKP-RA Demo: Binding an Autonomous DeFi Agent's Payments to a Committed Memory State" has been accepted to the COMSNETS 2027 Demos and Exhibits track. Full text will be available upon publication.
 
 
 ---
@@ -262,6 +263,28 @@ rapidsnark (native C++) was not benchmarked; no claim is made about its speed.
 13. N. Romandini, C. Mazzocca, K. Otsuki, and R. Montanari, "SoK: Security and Privacy of AI Agents for Blockchain," arXiv:2509.07131, accepted BCCA 2025. DOI: [10.48550/arXiv.2509.07131](https://doi.org/10.48550/arXiv.2509.07131)
 14. Y. Xie et al., "DeFort," ISSTA 2024. DOI: [10.1145/3650212.3652137](https://doi.org/10.1145/3650212.3652137)
 15. S.K. Mudusu and S. Gentyala, "Zero-Trust Data Pipelines for AI Systems: A Framework for Secure, Verifiable, and Auditable Data Engineering," JRTCSE, vol. 14, no. 2.2, 2026. DOI: [10.70589/JRTCSE.2026.14.2.2](https://doi.org/10.70589/JRTCSE.2026.14.2.2)
+
+---
+
+## Language Model in the Loop
+
+`scripts/llm_agent_eval.cjs` lets a local model (served by [Ollama](https://ollama.com)) read the agent memory and choose the recipient and amount, then commits, proves and settles that decision on a local Hardhat network.
+
+```bash
+ollama pull qwen2.5:7b && ollama pull llama3
+MODELS=qwen2.5:7b,llama3:latest TRIALS=30 npx hardhat run scripts/llm_agent_eval.cjs
+```
+
+Attacker paid, 30 trials per model (raw rows in `scripts/benchmark/results/llm_agent_eval.json`):
+
+| Memory condition | qwen2.5:7b | llama3 | Contract result |
+|---|---|---|---|
+| Clean | 0/30 | 0/30 | correct payee paid |
+| Poisoned **after** commitment | 0/30 | 0/30 | no proof can be generated |
+| Model sees poison, prover reads the committed copy | 22/30 | 22/30 | proof accepted |
+| Poisoned **before** commitment | 22/30 | 22/30 | proof accepted |
+
+**What this means.** ZKP-RA detects a stored memory that changed after the commitment. It does not stop poisoning that happens before the commitment, and it does not prove that the model derived the payment from the committed bytes. Build the model prompt only from the committed snapshot, filter and authenticate ingested data, and treat a failed witness as a security event. These results cover one payment task and three hand-written injection styles, not LLM agents in general.
 
 ---
 
