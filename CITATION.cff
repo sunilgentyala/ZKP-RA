@@ -11,9 +11,9 @@ authors:
 repository-code: https://github.com/sunilgentyala/ZKP-RA
 url: https://sunilgentyala.github.io/ZKP-RA/
 license: MIT
-abstract: 'ZKP-RA: Zero-Knowledge Proof Reasoning Anchors for mitigating memory poisoning
-  in autonomous agentic DeFi: Groth16 zk-SNARKs, Circom circuits, on-chain Solidity verifier,
-  Python agent guardian. 182ms proofs, 9.7x gas reduction vs zkML.'
+abstract: 'ZKP-RA: Zero-Knowledge Proof Reasoning Anchors. A Groth16 proof binds an autonomous DeFi agent''s
+  payment to a memory state committed on-chain. Detects tampering after the commitment; poisoning before it is
+  out of scope. Measured locally: 363 ms median proving time, 8,238 constraints, 446,008 gas per settled payment.'
 keywords:
 - agentic-ai
 - blockchain

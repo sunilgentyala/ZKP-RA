@@ -157,11 +157,11 @@ coefficients must be written in *reversed* order relative to the raw JSON
 EIP-197 pairing precompile's expected input layout. `scripts/export_vk_solidity.cjs`
 does this conversion programmatically (compile_and_setup.sh runs it for you).
 
-### 3. Compile and deploy contracts
+### 3. Compile the contracts and run the demo
 
 ```bash
 npx hardhat compile
-npx hardhat run scripts/deploy.js --network <network>
+npx hardhat run scripts/demo.cjs
 ```
 
 ### 4. Run the agent guardian daemon
@@ -218,7 +218,7 @@ finer breakdown with `hardhat-gas-reporter`.
 | Property | Guarantee |
 |---|---|
 | **Completeness** | An honest agent with valid witnesses always produces an accepted proof |
-| **Soundness** | Under $q$-SDH on BN254 and Poseidon collision resistance, no adversary can pass a poisoned-input transaction |
+| **Soundness** | Assuming Groth16 soundness under the trusted setup and Poseidon collision resistance, a memory changed after the commitment cannot produce an accepted proof |
 | **Zero-Knowledge** | The proof reveals nothing about $X_t$, $S_t$, $I_t$, the router address, or the salts |
 
 **Scope.** ZKP-RA defends against tampering with the agent's memory or oracle inputs *after* the commitment is on-chain. Poisoning that happens *before* the commitment produces a valid proof and is out of scope; it needs provenance checks or filtering of ingested data. The proof shows that the agent knew the committed state and that the payment satisfies the policy; it does not show that the model derived the payment from that state.
@@ -345,14 +345,15 @@ IEEE Senior Member · sunil.gentyala@ieee.org · [github.com/sunilgentyala](http
 
 ## How to Cite
 
-The companion paper is under review. Until it is published, please cite the software:
+The paper is accepted and not yet published. Until it appears, please cite it as:
 
 ```bibtex
-@software{gentyala2026zkpra,
-  author    = {Gentyala, Sunil},
-  title     = {ZKP-RA: Zero-Knowledge Proof Reasoning Anchors},
-  year      = {2026},
-  url       = {https://github.com/sunilgentyala/ZKP-RA}
+@inproceedings{gentyala2027zkpra,
+  author    = {Gentyala, Sunil and Padala, S. M. Krishna Reddy and Darisi, Suresh Kumar and Kasturi, Akhila and Caprio, Floriano},
+  title     = {{ZKP-RA} Demo: Binding an Autonomous {DeFi} Agent's Payments to a Committed Memory State},
+  booktitle = {19th International Conference on COMmunication Systems and NETworks (COMSNETS), Demos and Exhibits},
+  year      = {2027},
+  note      = {Accepted, to appear}
 }
 ```
 
