@@ -42,10 +42,17 @@
     "tmp": "^0.2.7",
     "underscore": "^1.13.8",
     "@ethersproject/providers": {
-      "ws": "^8.21.0"
+      "ws": "^8.23.2"
     },
     "mocha@^11": {
       "minimatch": "^11.0.8"
+    },
+    "hardhat": {
+      "ws": "^7.5.15"
+    },
+    "pbkdf2": "^3.1.7",
+    "ethers@^6.11.0": {
+      "ws": "^8.23.2"
     }
   }
 }
