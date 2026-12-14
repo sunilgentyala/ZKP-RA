@@ -34,5 +34,18 @@
   "dependencies": {
     "circomlib": "^2.0.5",
     "snarkjs": "^0.7.4"
+  },
+  "overrides": {
+    "cookie": "^0.7.2",
+    "glob": "^14.0.6",
+    "serialize-javascript": "^7.1.5",
+    "tmp": "^0.2.7",
+    "underscore": "^1.13.8",
+    "@ethersproject/providers": {
+      "ws": "^8.21.0"
+    },
+    "mocha@^11": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
