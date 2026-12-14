@@ -25,3 +25,21 @@ keywords:
 - memory-poisoning
 - solidity
 - zero-knowledge-proofs
+preferred-citation:
+  type: conference-paper
+  title: 'ZKP-RA Demo: Binding an Autonomous DeFi Agent''s Payments to a Committed Memory State'
+  authors:
+  - family-names: Gentyala
+    given-names: Sunil
+    orcid: https://orcid.org/0009-0005-2642-3479
+  - family-names: Padala
+    given-names: S. M. Krishna Reddy
+  - family-names: Darisi
+    given-names: Suresh Kumar
+  - family-names: Kasturi
+    given-names: Akhila
+  - family-names: Caprio
+    given-names: Floriano
+  collection-title: 19th International Conference on COMmunication Systems and NETworks (COMSNETS), Demos and Exhibits
+  year: 2027
+  notes: Accepted, to appear
